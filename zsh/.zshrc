@@ -72,7 +72,14 @@ alias l='EZA_ICON_SPACING=2 eza -F --icons --color=always --group-directories-fi
 alias l.='eza -a | egrep "^\."'
 alias ..='cd ..'
 
-alias ff='fastfetch --load-config ~/.config/fastfetch/mac.jsonc' # Fastfetch shortner
+# Use Kitty graphics in Ghostty and the saved image protocol elsewhere.
+ff() {
+    local -a logo_options
+    case "${TERM_PROGRAM:-}:${TERM:-}" in
+        ghostty:*|*:xterm-ghostty) logo_options=(--logo-type kitty) ;;
+    esac
+    fastfetch --config ~/.config/fastfetch/mac.jsonc "${logo_options[@]}" "$@"
+}
 alias nff="nano ~/.config/fastfetch/mac.jsonc" # Quick edit — mac.jsonc
 alias push='git add . && git commit -m "stowed" && git push' # git add + commit + push combined with "stowed" comment
 alias clean="find ~/.dotfiles ~/.config -name .DS_Store -delete" # Remove *.DS_Store files from .dotfiles and .config
