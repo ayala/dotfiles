@@ -113,7 +113,7 @@
         {
             "type": "wifi",
             "key": "󰖩  󰬄󱂈󰫳󱂈 󰧟󰧟󰧟󰧟󰧟󰧟",
-            "format": "{ssid}",
+            "format": "{protocol}",
             "keyColor": "blue"
         },
         // {
